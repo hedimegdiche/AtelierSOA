@@ -1,0 +1,65 @@
+enum TypeModule {
+    TRANSVERSAL
+    PROFESSIONNEL
+    RECHERCHE
+}
+
+type Module {
+    matricule: String!
+    nom: String!
+    coefficient: Int!
+    volumeHoraire: Int!
+    type: TypeModule!
+    uniteEnseignement: UniteEnseignement!
+}
+
+type UniteEnseignement {
+    code: Int!
+    domaine: String!
+    responsable: String!
+    credits: Int!
+    semestre: Int!
+}
+
+type Query {
+    getModules: [Module!]!
+    getmoduleByMatricule(matricule: String!): Module
+    getmodulesByType(type: TypeModule!): [Module!]!
+    getmodulesByUnite(uniteCode: Int!): [Module!]!
+
+    getunites: [UniteEnseignement!]!
+    getuniteByCode(code: Int!): UniteEnseignement
+    getunitesByDomaine(domaine: String!): [UniteEnseignement!]!
+    getunitesBySemestre(semestre: Int!): [UniteEnseignement!]!
+}
+
+input ModuleInput {
+    matricule: String!
+    nom: String!
+    coefficient: Int!
+    volumeHoraire: Int!
+    type: TypeModule!
+    uniteCode: Int!
+}
+
+input UniteEnseignementInput {
+    code: Int!
+    domaine: String!
+    responsable: String!
+    credits: Int!
+    semestre: Int!
+}
+
+type Mutation {
+    createModule(moduleInput: ModuleInput!): Boolean!
+    updateModule(matricule: String!, moduleInput: ModuleInput!): Boolean!
+    deleteModule(matricule: String!): Boolean!
+
+    createUniteEnseignement(ueInput: UniteEnseignementInput!): Boolean!
+    updateUniteEnseignement(code: Int!, ueInput: UniteEnseignementInput!): Boolean!
+    deleteUniteEnseignement(code: Int!): Boolean!
+}
+schema {
+    query: Query
+    mutation: Mutation
+}
